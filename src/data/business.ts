@@ -1,226 +1,196 @@
-// This is the single personalization swap-file. Verify every flagged value before launch.
+/**
+ * Single source of truth for public-facing business information.
+ *
+ * Verified against public listings (see HANDOFF.md for sources and the small
+ * list of details still awaiting owner confirmation). Do not add unverified
+ * claims, prices, ratings, testimonials or delivery guarantees here.
+ */
 export const business = {
-  // ⚠️ CONTENT: Verified business name from the supplied lead data.
   name: "Al-Baraq Travels",
-  // ⚠️ CONTENT: Location hypothesis supplied in the brief; confirm the customer-facing office.
+  legalName: "Al-Baraq Travels and Tours Ltd",
+  siteUrl: "https://albaraqtravels.com.ng/",
   location: "Ikeja, Lagos",
-  // ⚠️ CONTENT: Verified primary listed telephone number.
-  phoneDisplay: "+234 802 402 9843",
-  // ⚠️ CONTENT: Machine-readable version of the listed telephone number.
+  address: "Adegbola Street, Anifowoshe, Ikeja, Lagos",
+  phoneDisplay: "0802 402 9843",
   phoneHref: "tel:+2348024029843",
-  // ⚠️ CONTENT: The supplied number is not yet confirmed as WhatsApp-enabled.
-  whatsappVerified: false,
-  // ⚠️ CONTENT: Activate only after the owner confirms that this number receives WhatsApp messages.
-  whatsappHref:
-    "https://wa.me/2348024029843?text=Hello%20Al-Baraq%20Travels%2C%20I%20would%20like%20help%20planning%20a%20trip.",
-  // ⚠️ CONTENT: Both supplied emails conflict, so neither is published in this demo.
-  emailStatus: "Preferred email to be confirmed",
-  // ⚠️ CONTENT: Supplied social profile; verify ownership before production.
-  instagram: "https://www.instagram.com/albaraqtravelsng/",
-  // ⚠️ CONTENT: Supplied social profile; verify ownership before production.
-  linkedin: "https://www.linkedin.com/company/albaraqtravelsng/",
-  // ⚠️ CONTENT: Supplied social profile; verify ownership before production.
-  facebook: "https://www.facebook.com/albaraqtravel",
-  // ⚠️ CONTENT: This draft website is intentionally not a production claim.
-  demoLabel: "Private website preview",
-  // ⚠️ CONTENT: Draft navigation labels.
-  nav: ["Services", "Why Al-Baraq", "How it works", "About", "FAQ"],
+  secondaryPhoneDisplay: "0909 318 8119",
+  secondaryPhoneHref: "tel:+2349093188119",
+  email: "info@albaraqtravels.com.ng",
+
+  nav: [
+    ["Services", "#services"],
+    ["About", "#about"],
+    ["Destinations", "#destinations"],
+    ["FAQ", "#faq"],
+    ["Contact", "#contact"],
+  ] as const,
+
   hero: {
-    // ⚠️ CONTENT: Draft geographic eyebrow.
-    eyebrow: "Travel guidance from Ikeja, Lagos",
-    // ⚠️ CONTENT: Draft headline; owner approval required.
-    headline: "Your Next Journey Starts in Ikeja.",
-    // ⚠️ CONTENT: Draft supporting copy based only on supplied service categories.
+    headline: "Flights, visas and stays, arranged with care.",
     supporting:
-      "From flights and hotels to visa and study-abroad assistance, get practical support for the journey ahead.",
-    // ⚠️ CONTENT: Draft primary action label.
-    primaryCta: "Explore our services",
-    // ⚠️ CONTENT: Draft telephone action label.
+      "From Ikeja, we help individuals, families, groups and organisations arrange air travel, accommodation, transfers and holidays, and prepare visa applications.",
+    primaryCta: "Start an enquiry",
     phoneCta: "Call 0802 402 9843",
-    // ⚠️ CONTENT: Disabled label until WhatsApp ownership is confirmed.
-    whatsappPending: "WhatsApp: confirm number",
-    // ⚠️ CONTENT: Photo by Adrien Olichon on Pexels.
-    image:
-      "https://images.pexels.com/photos/2387803/pexels-photo-2387803.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&q=82",
-    // ⚠️ CONTENT: Descriptive image text.
-    imageAlt: "Aircraft wing above sunlit clouds",
+    proof: [
+      "South African Tourism SA Specialist consultant",
+      "Bookings handled on Sabre, Amadeus and Galileo",
+    ],
+    image: "/images/hero-wing.jpg",
+    imageAlt: "Aircraft wing catching golden sunlight above a sea of clouds",
+    imageCredit: "Photo via Pexels",
+    imageCreditUrl:
+      "https://www.pexels.com/photo/a-shot-of-a-plane-wing-in-the-sky-over-clouds-10126138/",
   },
-  trust: {
-    // ⚠️ CONTENT: Transparent trust statement.
-    heading: "Clear help, without overstated promises.",
-    // ⚠️ CONTENT: The review count comes from the supplied Google listing snapshot and must be rechecked.
-    reviewLine: "Rated by 3 Google reviewers in the supplied listing snapshot",
-    // ⚠️ CONTENT: The rating comes from the supplied snapshot and must be rechecked.
-    ratingLine: "Snapshot rating: 3.0 / 5 - verify current listing",
-    // ⚠️ CONTENT: Honest demo disclosure.
-    note: "No invented testimonials, prices, approvals, or availability.",
+
+  servicesIntro: {
+    heading: "One desk for the whole journey.",
+    body: "We work with individuals, groups and corporate clients. Tell us what you need and we will coordinate the parts of your trip together — from the ticket to the transfer.",
   },
-  serviceOverview: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "What we can help with",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "One place to start your travel plans.",
-    // ⚠️ CONTENT: Draft supporting copy; current service list needs owner confirmation.
-    intro:
-      "Choose the support you need. The current service list should be confirmed with the Al-Baraq team before launch.",
-  },
-  // ⚠️ CONTENT: Supplied service categories, plus study abroad from the build brief. Details need owner approval.
+
   services: [
-    { title: "Flight bookings", detail: "Request route and date options for your next trip.", icon: "plane" },
-    { title: "Visa assistance", detail: "Get guidance on application steps and document preparation.", icon: "file" },
-    { title: "Study abroad", detail: "Discuss education travel goals and available support.", icon: "school" },
-    { title: "Hotel reservations", detail: "Ask for accommodation options that suit your trip.", icon: "hotel" },
-    { title: "Airport transfers", detail: "Plan your onward journey to or from the airport.", icon: "car" },
-    { title: "Holiday packages", detail: "Explore ideas for a personal or family getaway.", icon: "sun" },
-    { title: "Corporate travel", detail: "Coordinate travel requirements for your organisation.", icon: "briefcase" },
-  ],
-  why: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Why Al-Baraq",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "A more guided way to move.",
-    // ⚠️ CONTENT: Draft copy avoids unverified operational claims.
-    body:
-      "Travel can involve many moving parts. This proposed experience gives every enquiry a clear starting point, then routes it to the right service conversation.",
-    // ⚠️ CONTENT: Draft principles for owner review, not claims of an established process.
-    points: [
-      ["Start with your goal", "Share where you are going, when, and what support you need."],
-      ["Understand the next step", "Receive practical guidance before making a commitment."],
-      ["Keep the conversation human", "Call the listed Al-Baraq telephone line when you need direct help."],
-    ],
-  },
-  explorer: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Explore services",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "What are you planning?",
-    // ⚠️ CONTENT: Draft interaction prompt.
-    prompt: "Select a service to prefill your enquiry.",
-    // ⚠️ CONTENT: Draft action label.
-    action: "Ask about this service",
-  },
-  process: {
-    // ⚠️ CONTENT: Proposed process label; owner approval required.
-    eyebrow: "Proposed process",
-    // ⚠️ CONTENT: Proposed process heading; owner approval required.
-    heading: "A clear route from question to confirmation.",
-    // ⚠️ CONTENT: Proposed workflow stages; confirm with owner.
-    steps: [
-      ["01", "Enquire", "Tell the team your destination, dates, travellers, and the support you need."],
-      ["02", "Consult", "Discuss requirements, documentation, preferences, and any applicable fees."],
-      ["03", "Review options", "Consider the available options and ask questions before deciding."],
-      ["04", "Confirm", "Proceed only after details, policies, payment steps, and availability are clear."],
-    ],
-    // ⚠️ CONTENT: Process disclaimer.
-    note: "Workflow shown for demonstration. Obtain owner approval before publishing.",
-  },
+    {
+      title: "Flight reservations & ticketing",
+      detail: "Domestic and international routes, fares, bookings and ticket changes.",
+      icon: "plane",
+    },
+    {
+      title: "Visa assistance",
+      detail: "Guidance on requirements, application forms and document preparation.",
+      icon: "file",
+    },
+    {
+      title: "Study abroad travel",
+      detail: "Travel and visa planning for students preparing to study overseas.",
+      icon: "school",
+    },
+    {
+      title: "Hotels & accommodation",
+      detail: "Places to stay matched to your trip, location and budget.",
+      icon: "hotel",
+    },
+    {
+      title: "Airport transfers",
+      detail: "Pick-ups, drop-offs and onward ground transport arrangements.",
+      icon: "car",
+    },
+    {
+      title: "Leisure & group travel",
+      detail: "Coordinated travel for families, friends and organised groups.",
+      icon: "users",
+    },
+    {
+      title: "Holiday & cruise packages",
+      detail: "Outbound holiday and cruise ideas, priced on request.",
+      icon: "sun",
+    },
+    {
+      title: "Corporate travel",
+      detail: "Travel arrangements for teams, meetings and business trips.",
+      icon: "briefcase",
+    },
+  ] as const,
+
   about: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "About the business",
-    // ⚠️ CONTENT: Factual heading based on supplied location and category.
-    heading: "A travel agency serving Lagos.",
-    // ⚠️ CONTENT: Business description limited to supplied facts.
-    body:
-      "Al-Baraq Travels is listed as a travel agency in Lagos, Nigeria, with a primary telephone number of +234 802 402 9843. Company history, team details, customer-facing address, operating hours, and credentials are to be collected from the owner.",
-    // ⚠️ CONTENT: Intentional collection slot label.
-    placeholderTitle: "Meet the Al-Baraq team",
-    // ⚠️ CONTENT: Required asset specification.
-    placeholderSpec: "1600 x 1100 px landscape",
-    // ⚠️ CONTENT: Suggested owner-controlled source.
-    placeholderSource: "Source: owner-approved office or team photo; check their IG grid, first 6 posts",
+    heading: "A full-service travel company in Ikeja.",
+    paragraphs: [
+      "Al-Baraq Travels and Tours Ltd provides travel solutions to individuals, groups and corporate clients. Our focus is practical: competitive arrangements, reliable coordination and a direct line to the people handling your trip.",
+      "Consultant Yusuf Sakariyau Ayofe is a South African Tourism SA Specialist with a diploma in Airline Ticketing & Reservation and experience with Sabre, Amadeus and Galileo.",
+    ],
+    credentials: [
+      ["Certified consultant", "South African Tourism SA Specialist"],
+      ["Reservation systems", "Sabre, Amadeus and Galileo"],
+      ["Office", "Adegbola Street, Anifowoshe, Ikeja"],
+      ["Direct contact", "Call 0802 402 9843 or email info@albaraqtravels.com.ng"],
+    ] as const,
   },
-  assistance: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Visa and study-abroad assistance",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "Preparation support, never an approval promise.",
-    // ⚠️ CONTENT: Conservative service explanation requiring owner approval.
-    body:
-      "Al-Baraq can describe its guidance, document-checking support, and application preparation process here once confirmed. Visa and admission decisions always remain with the relevant embassy, government, or institution.",
-    // ⚠️ CONTENT: Honest limitations copy.
-    disclaimer: "No visa, admission, processing-time, or outcome guarantee is made on this demo.",
-  },
+
   destinations: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Destination inspiration",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "Ideas for the journey ahead.",
-    // ⚠️ CONTENT: Editorial disclosure.
-    intro: "Editorial inspiration only. These are not live offers, prices, or availability claims.",
-    // ⚠️ CONTENT: Editorial destinations and properly credited Pexels photography.
+    heading: "Ideas for your next trip.",
+    note: "Pictured for illustration. Routes, stays, fares and visa requirements are confirmed on enquiry.",
     items: [
       {
         name: "Dubai",
-        line: "City breaks, family visits, and business travel inspiration.",
-        image: "https://images.pexels.com/photos/10549879/pexels-photo-10549879.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&q=78",
-        alt: "Dubai coastline and skyline",
-        credit: "Photo: tommy picone / Pexels",
+        line: "City breaks, family visits and business travel.",
+        image: "/images/dubai.jpg",
+        alt: "Aerial view of the Dubai skyline and waterfront at dusk",
+        credit: "Photo via Pexels",
+        creditUrl:
+          "https://www.pexels.com/photo/stunning-aerial-view-of-dubai-skyline-and-waterfront-28839741/",
       },
       {
         name: "London",
-        line: "Study, leisure, and family travel inspiration.",
-        image: "https://images.pexels.com/photos/17152060/pexels-photo-17152060.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&q=78",
-        alt: "Big Ben and Westminster Palace in London",
-        credit: "Photo: Josh Withers / Pexels",
+        line: "Study, leisure and family travel.",
+        image: "/images/london.jpg",
+        alt: "Big Ben and the Palace of Westminster beside the River Thames",
+        credit: "Photo via Pexels",
+        creditUrl:
+          "https://www.pexels.com/photo/view-of-the-big-ben-and-the-palace-of-westminster-from-the-westminster-bridge-at-sunset-23773799/",
       },
     ],
   },
-  reviews: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Reviews and trust",
-    // ⚠️ CONTENT: Accurate heading about the limited supplied snapshot.
-    heading: "Trust should be easy to verify.",
-    // ⚠️ CONTENT: Snapshot disclosure; current rating and Google URL need verification.
-    body:
-      "The supplied listing snapshot shows a 3.0 rating from 3 Google reviewers. Recheck the live listing and link it here before production. Customer quotes will only appear with permission.",
-    // ⚠️ CONTENT: Intentional collection slot.
-    slot: "[COLLECT FROM OWNER] Approved testimonials and verified Google listing URL",
+
+  process: {
+    heading: "From first message to departure.",
+    steps: [
+      ["Tell us your plans", "Share your destination, dates, number of travellers and the services you need."],
+      ["Review the options", "We discuss routes, fares, stays, documents and costs before you commit."],
+      ["Confirm the details", "Once everything is agreed, we proceed with the booking and arrangements."],
+    ] as const,
+    note: "Airline fares, hotel availability and visa decisions are set by airlines, providers and embassies. No approval, fare or availability is guaranteed.",
   },
+
   faq: {
-    // ⚠️ CONTENT: Draft section label.
-    eyebrow: "Before you enquire",
-    // ⚠️ CONTENT: Draft section heading.
-    heading: "Useful answers, stated carefully.",
-    // ⚠️ CONTENT: Draft FAQs requiring owner approval.
+    heading: "Questions before you enquire",
     items: [
-      ["Which travel services do you provide?", "The supplied list includes flight bookings, visa assistance, hotel reservations, airport transfers, holiday packages, corporate travel, and proposed study-abroad support. Confirm the current list with the team."],
-      ["Can Al-Baraq guarantee my visa?", "No. Government and embassy decisions are outside any travel agency's control. Ask what preparation support is currently available."],
-      ["How much will my trip cost?", "Pricing, fees, taxes, and availability change. Send your route, dates, and traveller details to request current options."],
-      ["Where is the office?", "Ikeja, Lagos is the proposed customer-facing context. The exact current office address must be confirmed before launch."],
-      ["Can I contact you on WhatsApp?", "The listed phone number has not yet been confirmed as WhatsApp-enabled. Please call +234 802 402 9843 for now."],
-    ],
+      [
+        "What travel services do you provide?",
+        "Airline reservations and ticketing, hotel bookings, airport transfers, leisure and group travel, outbound holiday and cruise packages, visa assistance, study-abroad travel planning and corporate travel arrangements.",
+      ],
+      [
+        "Can Al-Baraq guarantee a visa approval?",
+        "No. Visa decisions are made by the relevant embassy or consulate. We help with guidance and document preparation, and explain what is required before you apply.",
+      ],
+      [
+        "How do I get a price or quote?",
+        "Call 0802 402 9843, email info@albaraqtravels.com.ng, or use the enquiry form below. Include your destination, travel dates and number of travellers so we can check current options — fares and availability change.",
+      ],
+      [
+        "Where is the office?",
+        "We are on Adegbola Street in Anifowoshe, Ikeja, Lagos. Please call ahead on 0802 402 9843 to confirm the office and speak with a consultant before visiting.",
+      ],
+      [
+        "Do you handle corporate and group travel?",
+        "Yes. We provide travel solutions for individuals, groups and corporate clients. Send us your itinerary and we will discuss what we can arrange.",
+      ],
+      [
+        "What happens when I submit the enquiry form?",
+        "It opens your email app with your details already addressed to info@albaraqtravels.com.ng. Nothing is sent until you press Send there. You can also call 0802 402 9843 or 0909 318 8119 directly.",
+      ],
+    ] as const,
   },
-  form: {
-    // ⚠️ CONTENT: Draft form heading.
-    heading: "Start your travel enquiry.",
-    // ⚠️ CONTENT: Transparent demo delivery notice.
-    note: "Demo preview: this form validates your enquiry but does not transmit personal data until Al-Baraq confirms a delivery email.",
-    // ⚠️ CONTENT: Form field labels and options.
-    labels: { name: "Full name", phone: "Phone number", service: "Service", message: "How can Al-Baraq help?" },
-    // ⚠️ CONTENT: Form placeholders.
-    placeholders: { name: "Your name", phone: "+234...", message: "Destination, preferred dates, and number of travellers" },
-    // ⚠️ CONTENT: Form action label.
-    submit: "Review my enquiry",
-    // ⚠️ CONTENT: Successful demo validation message.
-    success: "Your enquiry is ready. Because this is a private demo, nothing was sent. Call Al-Baraq to continue.",
-    // ⚠️ CONTENT: Error state copy.
-    error: "Please complete every field so the team has enough detail to help.",
-  },
-  finalCta: {
-    // ⚠️ CONTENT: Draft final CTA label.
-    eyebrow: "Ready when you are",
-    // ⚠️ CONTENT: Draft final CTA heading.
-    heading: "Bring the next journey into focus.",
-    // ⚠️ CONTENT: Draft final CTA supporting copy.
-    body: "Choose a service, share the essentials, and start a direct conversation with Al-Baraq Travels.",
-  },
-  footer: {
-    // ⚠️ CONTENT: Demo disclosure.
-    note: "Demonstration website by GagaTech. Not authorised for production publishing.",
-    // ⚠️ CONTENT: Privacy copy for this non-transmitting demo.
-    privacy: "Privacy: this demo form does not send or store your information.",
-    // ⚠️ CONTENT: Pending details disclosure.
-    pending: "Office address, preferred email, hours, and WhatsApp status require owner confirmation.",
+
+  contact: {
+    heading: "Tell us where you're headed.",
+    body: "Call, email or put your trip details into the form and we will take it from there.",
+    formHeading: "Send a travel enquiry",
+    formNote:
+      "This opens your email app with your details addressed to info@albaraqtravels.com.ng. Nothing is sent until you send it there.",
+    submit: "Open my email app",
+    opened:
+      "Your email app should open with the enquiry ready. If it does not, email info@albaraqtravels.com.ng directly or call 0802 402 9843.",
+    labels: {
+      name: "Full name",
+      email: "Email address",
+      phone: "Phone number (optional)",
+      service: "What do you need help with?",
+      message: "Destination, dates and travellers",
+    },
+    placeholders: {
+      name: "Your name",
+      email: "you@example.com",
+      phone: "0800 000 0000",
+      message: "Where are you going, when, and how many people are travelling?",
+    },
   },
 } as const;
 
